@@ -1,17 +1,18 @@
 # Sevalla
 
 Deploy and run applications, databases and static sites on [Sevalla](https://sevalla.com) from
-Claude. The plugin adds the `sevalla` skill and connects the Sevalla MCP server. The skill reads
-your project before it deploys, picks the right product and settings, follows each deployment to
-its end, and asks before anything that costs more than you asked for or can't be undone.
+Claude or Antigravity. The plugin adds the `sevalla` skill and connects the Sevalla MCP server.
+The skill reads your project before it deploys, picks the right product and settings, follows each
+deployment to its end, and asks before anything that costs more than you asked for or can't be
+undone.
 
 ## What's included
 
 - **The `sevalla` skill**: the safety rules, the deploy and debug workflows, and reference files
   for frameworks, troubleshooting, production and the CLI.
-- **The Sevalla MCP server** (`https://mcp.sevalla.com/mcp`), declared in `.mcp.json`. It gives
-  Claude tools to manage your applications, databases, static sites, deployments, domains and
-  environment variables.
+- **The Sevalla MCP server** (`https://mcp.sevalla.com/mcp`), declared in `.mcp.json` for Claude
+  and in `mcp_config.json` for Antigravity. It gives the agent tools to manage your applications,
+  databases, static sites, deployments, domains and environment variables.
 
 ## Get started
 
@@ -24,6 +25,9 @@ its end, and asks before anything that costs more than you asked for or can't be
 2. Type `/mcp`, select **sevalla**, choose **Authenticate**, then pick your company and the
    permissions in the browser. Pick **Company viewer** to keep Claude read-only.
 3. Ask: "Deploy this project to Sevalla."
+
+In Antigravity, sign in from `/plugin`: expand **sevalla** under **Installed** and choose
+**Sign in**.
 
 For example: "Why did the last deployment of storefront fail?", "Add a Postgres database and
 connect it", "Add shop.example.com to storefront", "Make a staging copy of storefront".

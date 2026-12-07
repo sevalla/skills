@@ -7,10 +7,13 @@ How to change the `sevalla` skill and keep it correct. People and agents both wo
 ```
 .claude-plugin/marketplace.json     Claude Code marketplace: one plugin, ./plugins/sevalla
 plugins/sevalla/
-  .claude-plugin/plugin.json        Plugin manifest: name, version, listing fields
-  .mcp.json                         The Sevalla MCP server (https://mcp.sevalla.com/mcp)
+  .claude-plugin/plugin.json        Claude Code manifest: name, version, listing fields
+  .mcp.json                         The MCP server for Claude Code (https://mcp.sevalla.com/mcp)
+  .antigravity-plugin/plugin.json   Antigravity manifest: the same listing, its logo and prompts
+  mcp_config.json                   The same MCP server, for Antigravity: it doesn't read .mcp.json
   README.md                         The plugin directory listing: what the plugin runs and sends
-  assets/icon.png                   Listing icon, from the brand kit (social/avatar.png)
+  assets/icon.png                   Claude listing icon, from the brand kit (social/avatar.png)
+  assets/app-icon.png               Antigravity logo, from the brand kit (icons/app/icon-512.png)
   skills/sevalla/
     SKILL.md                        Rules, interface choice, the deploy and debug workflows, routing
     references/                     Opened on demand: deploy, frameworks, troubleshooting,
@@ -57,7 +60,12 @@ operation ID.
 node ../skills-dev/scripts/check.ts
 claude plugin validate plugins/sevalla
 claude plugin validate .
+agy plugin validate plugins/sevalla
 ```
+
+`agy plugin validate` warns that `.mcp.json` is never loaded. That is expected: the file is Claude
+Code's, and Antigravity reads `mcp_config.json`. Keep the two files on the same server, and fix
+any other warning before a release.
 
 `check.ts` fails when an operation ID isn't in the live spec, a line pairs an operation with a
 generic tool that doesn't run it (per the MCP server's `operations.ts`), the skill names an
@@ -105,4 +113,6 @@ change the skill to fix it.
 
 Bump `version` in `plugins/sevalla/.claude-plugin/plugin.json`, in the skill's `metadata`, in the
 README's version badge, and add the release to `CHANGELOG.md` (`check.ts` fails when they
-disagree). Tags are `vX.Y.Z`.
+disagree). Bump it in `plugins/sevalla/.antigravity-plugin/plugin.json` too: `check.ts` doesn't
+read that file, and Antigravity uses the version to tell installed plugins about an update. Tags
+are `vX.Y.Z`.
