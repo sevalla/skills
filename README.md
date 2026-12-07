@@ -29,12 +29,10 @@ claude plugin install sevalla --marketplace sevalla/skills
 
 Or, inside Claude Code, `/plugin install sevalla --marketplace sevalla/skills`.
 
-In Antigravity, install the plugin from a clone of this repository. It adds the skill and the MCP
-server too:
+In Antigravity, install the plugin from this repository. It adds the skill and the MCP server too:
 
 ```sh
-git clone https://github.com/sevalla/skills.git
-agy plugin install skills/plugins/sevalla
+agy plugin install https://github.com/sevalla/skills/tree/main/plugins/sevalla
 ```
 
 Then open `/plugin`, expand **sevalla** under **Installed** and choose **Sign in**.
