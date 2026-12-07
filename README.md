@@ -16,8 +16,8 @@
 The `sevalla` skill shows Claude Code, Codex, Cursor and other coding agents how to deploy and
 operate applications, databases and static sites on [Sevalla](https://sevalla.com). It reads your
 project before it deploys, works through the Sevalla MCP server (or the `sevalla` CLI, or the
-API), and asks before anything that costs money or can't be undone. In Claude Code, the plugin
-also connects the [Sevalla MCP server](https://github.com/sevalla/mcp).
+API), and asks before anything that costs money or can't be undone. In Claude Code and
+Antigravity, the plugin also connects the [Sevalla MCP server](https://github.com/sevalla/mcp).
 
 ## Install
 
@@ -28,6 +28,16 @@ claude plugin install sevalla --marketplace sevalla/skills
 ```
 
 Or, inside Claude Code, `/plugin install sevalla --marketplace sevalla/skills`.
+
+In Antigravity, install the plugin from a clone of this repository. It adds the skill and the MCP
+server too:
+
+```sh
+git clone https://github.com/sevalla/skills.git
+agy plugin install skills/plugins/sevalla
+```
+
+Then open `/plugin`, expand **sevalla** under **Installed** and choose **Sign in**.
 
 For Codex, Cursor, OpenCode and other agents, add the skill with the
 [skills CLI](https://github.com/vercel-labs/skills), then connect the agent to the MCP server with

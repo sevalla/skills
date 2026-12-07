@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- An Antigravity plugin: `.antigravity-plugin/plugin.json` and `mcp_config.json` in
+  `plugins/sevalla` give Antigravity the same skill and MCP server, with the brand kit's app icon
+  as the logo.
+
 ## v2.0.1
 
 ### Changed

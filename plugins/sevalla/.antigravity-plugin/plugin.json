@@ -1,0 +1,18 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "sevalla",
+  "displayName": "Sevalla",
+  "version": "2.0.1",
+  "description": "Deploy and run apps, databases and static sites on Sevalla: trigger deploys, read logs and metrics, roll back, scale and set environment variables.",
+  "logo": "assets/app-icon.png",
+  "suggestedPrompts": [
+    "Deploy this project to Sevalla",
+    "Why did the last deployment of my Sevalla app fail?",
+    "Make a staging copy of my Sevalla app that doesn't touch the production database"
+  ],
+  "author": { "name": "Sevalla", "email": "support@sevalla.com", "url": "https://sevalla.com" },
+  "homepage": "https://docs.sevalla.com/ai-agents/overview",
+  "repository": "https://github.com/sevalla/skills",
+  "license": "MIT",
+  "keywords": ["sevalla", "deployment", "paas", "hosting", "databases", "static-sites", "mcp"]
+}
